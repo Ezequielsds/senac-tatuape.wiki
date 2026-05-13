@@ -13,6 +13,8 @@ Mesmo quando todos os fios são pretos, a função elétrica continua a mesma.
 | Vermelho | 5V | Energia para HDs e módulos de memória |
 | Laranja | 3.3V | Utilizado em HDs, SSDs, memórias e placas de vídeo |
 
+<img width="725" height="722" alt="ar" src="https://github.com/user-attachments/assets/20dfb85e-37d2-4e43-a170-756207ba8c83" />
+
 ---
 
 # Fundamentos de Eletricidade e Eletrônica
@@ -71,7 +73,8 @@ O ser humano sofre danos pela corrente elétrica (A).
 
 ---
 
-# 1ª Lei de Ohm
+# 1º Triângulo da Lei de Ohm
+<img width="772" height="670" alt="1º Triângulo da Lei de Ohm" src="https://github.com/user-attachments/assets/60c4b0d1-a334-48f3-aeba-2e00a8f91bd2" />
 
 ## Fórmula
 
@@ -111,7 +114,8 @@ R = 1,66Ω
 
 ---
 
-# Potência Elétrica
+# 2º Triângulo da Lei de Ohm: Potência Elétrica
+<img width="688" height="660" alt="2 Triângulo da Lei de Ohm Potência" src="https://github.com/user-attachments/assets/1ec2ce70-2224-4b4e-a8f9-8422f34eb537" />
 
 ## Fórmula
 
