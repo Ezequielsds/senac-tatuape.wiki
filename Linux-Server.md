@@ -105,8 +105,7 @@ Cada distribuição possui características próprias.
 
 # Distribuições Linux populares para servidores
 
-## Red Hat Enterprise Linux (RHEL)
-
+- Red Hat Enterprise Linux (RHEL)
 - Distribuição corporativa
 - Suporte profissional
 - Muito usada em grandes empresas
