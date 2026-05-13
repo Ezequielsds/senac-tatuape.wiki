@@ -89,14 +89,7 @@ U = R × I
 
 ---
 
-## Triângulo da Lei de Ohm
-
-![1º Triângulo da Lei de Ohm](imagens/triangulo-ohm.png)
-
-- Divisão → vertical
-- Multiplicação → horizontal
-
-### Exemplo
+## Exemplo
 
 Dados:
 
@@ -131,12 +124,6 @@ P = U × I
 | P | Potência (Watts) |
 | U | Tensão (Volts) |
 | I | Corrente (Ampères) |
-
----
-
-## Triângulo da Potência
-
-![2º Triângulo da Lei de Ohm](imagens/triangulo-potencia.png)
 
 ---
 
@@ -501,20 +488,3 @@ Use o conector correto para cada cabo:
 - Mantenha um único padrão de cabeamento
 - Use crossover apenas para testes ou conexões diretas
 - Rollover é usado para acesso via console em equipamentos de rede
-
----
-
-# Estrutura das Imagens
-
-Crie uma pasta chamada:
-
-```txt
-imagens
-```
-
-Coloque dentro dela:
-
-```txt
-triangulo-ohm.png
-triangulo-potencia.png
-```
