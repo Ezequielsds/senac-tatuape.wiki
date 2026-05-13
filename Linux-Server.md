@@ -709,3 +709,396 @@ O pacote linuxlogo exibe:
 ```bash
 linuxlogo
 ```
+# Diretórios Importantes do Linux
+
+## /etc
+
+Diretório que guarda arquivos de configuração do sistema.
+
+### Exemplo:
+
+- rede
+- usuários
+- serviços
+
+---
+
+## /home
+
+Contém as pastas dos usuários do sistema.
+
+### Exemplo:
+
+```bash
+/home/joao
+/home/maria
+```
+
+---
+
+## /root
+
+Diretório pessoal do usuário root.
+
+---
+
+## /lost+found
+
+Diretório utilizado pelo sistema para recuperação de arquivos em caso de erros no disco.
+
+Ele é usado por ferramentas de verificação do sistema de arquivos.
+
+---
+
+# Instalação do linuxlogo e configuração
+
+## Instalar o pacote:
+
+```bash
+apt install linuxlogo
+```
+
+## Ir para o diretório de configuração:
+
+```bash
+cd /etc
+```
+
+## Listar arquivos:
+
+```bash
+ls
+```
+
+## Configurar o banner do sistema:
+
+```bash
+cat issue.linuxlogo > issue
+```
+
+Isso faz com que o logo do Linux apareça na tela de login do sistema.
+
+---
+
+# Windows no Ambiente Corporativo
+
+No ambiente empresarial também existem versões específicas do Windows.
+
+Uma delas é:
+
+## Windows 11 Enterprise LTSC
+
+### Características:
+
+- suporte de longo prazo
+- estabilidade
+- menos atualizações frequentes
+- foco em empresas e infraestruturas críticas
+
+O suporte pode chegar a aproximadamente 10 anos, dependendo da versão.
+
+Esse tipo de sistema é comum em:
+
+- servidores corporativos
+- equipamentos industriais
+- sistemas críticos
+
+---
+
+# Conclusão
+
+Aprender os comandos básicos do Linux é essencial para quem trabalha com:
+
+- servidores
+- redes
+- infraestrutura de TI
+- segurança da informação
+
+O terminal Linux oferece controle total do sistema, permitindo administrar servidores de forma eficiente e profissional.
+
+---
+
+# Comandos e Serviços no Linux (Debian)
+
+Este guia apresenta comandos importantes para administração de servidores Linux, especialmente no Debian.
+
+Eles são usados para identificar o sistema, gerenciar serviços e acessar servidores remotamente.
+
+---
+
+# Informações do Sistema
+
+## hostname
+
+```bash
+hostname
+```
+
+Mostra o nome do computador (host) na rede.
+
+### Exemplo de saída:
+
+```bash
+server01
+```
+
+Analogia: O hostname é como o nome de uma pessoa em uma empresa, usado para identificar o computador dentro da rede.
+
+---
+
+## hostnamectl
+
+```bash
+hostnamectl
+```
+
+Mostra informações mais completas sobre o sistema, como:
+
+- hostname do computador
+- sistema operacional
+- versão do kernel
+- arquitetura do sistema
+
+### Exemplo de saída simplificada:
+
+```bash
+Static hostname: servidor01
+Operating System: Debian GNU/Linux
+Kernel: Linux 6.x
+Architecture: x86_64
+```
+
+Esse comando também permite alterar o nome do computador.
+
+---
+
+# Gerenciamento de Serviços no Linux
+
+Nos sistemas Linux modernos, o gerenciamento de serviços é feito pelo systemd, usando o comando:
+
+```bash
+systemctl
+```
+
+Ele controla serviços que rodam em segundo plano, chamados de daemons.
+
+### Exemplos de serviços:
+
+- servidor SSH
+- servidor web
+- banco de dados
+- servidor de arquivos
+
+Analogia: Pense nesses serviços como funcionários trabalhando nos bastidores do sistema.
+
+---
+
+## Verificar Status de um Serviço
+
+```bash
+systemctl status nome-do-servico
+```
+
+### Exemplo:
+
+```bash
+systemctl status ssh
+```
+
+Mostra informações como:
+
+- se o serviço está ativo
+- se está parado
+- logs recentes do serviço
+
+---
+
+## Parar um Serviço
+
+```bash
+systemctl stop nome-do-servico
+```
+
+### Exemplo:
+
+```bash
+systemctl stop ssh
+```
+
+Isso interrompe o funcionamento do serviço.
+
+---
+
+## Iniciar um Serviço
+
+```bash
+systemctl start nome-do-servico
+```
+
+### Exemplo:
+
+```bash
+systemctl start ssh
+```
+
+Inicia o serviço novamente.
+
+---
+
+## Reiniciar um Serviço
+
+```bash
+systemctl restart nome-do-servico
+```
+
+### Exemplo:
+
+```bash
+systemctl restart ssh
+```
+
+Isso desliga e inicia o serviço novamente, sendo útil após mudanças de configuração.
+
+---
+
+# SSH — Acesso Remoto Seguro
+
+SSH (Secure Shell) é um protocolo que permite acessar um servidor remotamente de forma segura.
+
+Ele utiliza criptografia para proteger a comunicação.
+
+---
+
+## Estrutura básica
+
+```text
+Cliente  ----->  Servidor SSH (Debian)
+```
+
+Ou seja:
+
+- um computador cliente conecta
+- a um servidor Linux
+- através do protocolo SSH
+
+---
+
+# Cliente SSH
+
+Para acessar um servidor SSH, é necessário um cliente SSH.
+
+Um dos mais conhecidos no Windows é:
+
+## PuTTY
+
+Ele é amplamente utilizado porque é:
+
+- leve
+- simples
+- gratuito
+
+---
+
+# Conectando ao servidor com PuTTY
+
+## Passos básicos:
+
+- Abrir o PuTTY
+- Inserir o endereço IP do servidor Debian
+- Usar a porta padrão do SSH
+
+```bash
+22
+```
+
+- Clicar em Open
+
+---
+
+# Login no servidor
+
+Após conectar, aparecerá o terminal solicitando login.
+
+### Exemplo:
+
+```bash
+login as: usuario
+```
+
+Digite o nome do usuário criado no sistema.
+
+Depois digite a senha.
+
+---
+
+# Acesso administrativo
+
+Em muitos servidores, o login direto como root pode estar desativado por segurança.
+
+Nesse caso, você entra com um usuário comum e depois usa:
+
+```bash
+su
+```
+
+ou
+
+```bash
+su -
+```
+
+Depois disso, será solicitada a senha do root.
+
+Se estiver correta, o usuário ganha permissões administrativas.
+
+---
+
+# Por que o SSH é importante?
+
+O SSH é essencial para administrar servidores porque permite:
+
+- controlar servidores remotamente
+- executar comandos
+- instalar programas
+- corrigir problemas
+- transferir arquivos
+
+Tudo isso sem precisar estar fisicamente perto do servidor.
+
+---
+
+# Informação Adicional Importante
+
+O serviço SSH precisa estar instalado e ativo no servidor.
+
+## Para verificar:
+
+```bash
+systemctl status ssh
+```
+
+## Se não estiver instalado:
+
+```bash
+apt install openssh-server
+```
+
+## Depois iniciar:
+
+```bash
+systemctl start ssh
+```
+
+---
+
+# Conclusão
+
+Comandos como:
+
+- hostname
+- hostnamectl
+- systemctl
+
+são fundamentais para administrar servidores Linux.
+
+Já o SSH permite que administradores controlem servidores de qualquer lugar da rede ou da internet, tornando a gestão de sistemas muito mais prática e eficiente.
