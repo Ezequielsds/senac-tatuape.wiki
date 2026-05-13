@@ -713,6 +713,9 @@ linuxlogo
 
 ## /etc
 
+```bash
+/etc
+```
 Diretório que guarda arquivos de configuração do sistema.
 
 ### Exemplo:
@@ -725,6 +728,9 @@ Diretório que guarda arquivos de configuração do sistema.
 
 ## /home
 
+```bash
+/home
+```
 Contém as pastas dos usuários do sistema.
 
 ### Exemplo:
@@ -738,11 +744,18 @@ Contém as pastas dos usuários do sistema.
 
 ## /root
 
+```bash
+/root
+```
 Diretório pessoal do usuário root.
 
 ---
 
 ## /lost+found
+
+```bash
+/lost+found
+```
 
 Diretório utilizado pelo sistema para recuperação de arquivos em caso de erros no disco.
 
