@@ -1737,6 +1737,12 @@ Acesse:
 ```bash
 http://IP_DO_SERVIDOR
 ```
+Configuração inicial:
+
+- Escolher indioma
+- Clique em "Vamos lá"
+
+---
 
 Configure:
 
@@ -1745,7 +1751,25 @@ Configure:
 - Senha → definida anteriormente
 
 ---
+Criar site
 
+- Titulo do site
+- Usuário admin
+- Senha
+- E-mail
+
+Se tudo estiver certo → aparecerá Sucesso!
+
+---
+## 8. Personalização
+
+No painel do WordPress:
+
+- Vá em Aparência → Temas
+- Instale um tema (ex: Astra)
+-  Personalize como quiser
+
+---
 # Apache Tomcat
 
 ## O que é o Tomcat?
@@ -1759,6 +1783,71 @@ Muito usado para:
 - Aplicações corporativas
 
 ---
+Analogia
+
+Se o Apache (web server) entrega páginas HTML, o Tomcat é como um motor inteligente, que executa código Java e gera páginas dinâmicas.
+
+---
+# Etapas Gerais
+
+### 1. Instalar Debian
+### 2.Configurar rede
+### 3.Instalar Java
+### 4.Instalar Tomcat
+### 5.Configurar acesso
+
+---
+## Instalar Debian
+
+Durante a instalação:
+
+- Escolha Graphic Install
+- Domínio → pode deixar em branco (configura depois)
+- Defina senha do root
+
+---
+Particionamento
+
+- Escolher:
+Assistido - usar disco inteiro com LVM
+
+- Depois:
+
+/home, /var e /tmp separados
+
+---
+Seleção de software
+
+Marcar apenas:
+
+- Servidor SSH
+- Utilitários padrão
+
+Finalização
+
+- Finalize a instalação
+- Faça login como:
+
+```bash
+root
+```
+
+---
+# Configurar Rede
+-Configurar IP fixo e DNS
+
+
+Depois de configurar:
+
+Testes
+
+ping google.com
+Testa internet (DNS funcionando)
+ip a
+Verifica o IP configurado
+Teste também de outro computador:
+
+ping IP_DO_SERVIDOR
 
 # Instalar Java
 
