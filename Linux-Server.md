@@ -1115,3 +1115,957 @@ Comandos como:
 são fundamentais para administrar servidores Linux.
 
 Já o SSH permite que administradores controlem servidores de qualquer lugar da rede ou da internet, tornando a gestão de sistemas muito mais prática e eficiente.
+# Instalação Debian — Servidor Web
+
+## Instalação do Debian (Modo Servidor Web)
+
+Durante a instalação do Debian:
+
+## Nome de domínio
+
+Quando aparecer a opção:
+
+```bash
+Nome de domínio
+```
+
+Digite:
+
+```bash
+domain.com.br
+```
+
+Você pode alterar isso depois, se quiser.
+
+---
+
+## Outras opções
+
+- Ler mídia adicional: NÃO
+- Proxy: deixe em branco
+- Perguntas (Sim/Não): pode seguir com Sim, como na instalação padrão
+
+---
+
+## Seleção de Software
+
+Selecione apenas:
+
+- Servidor Web
+- Servidor SSH
+- Utilitários de sistema padrão
+
+Desmarque o restante para manter o sistema leve.
+
+---
+
+# Definir IP Fixo no Debian
+
+## Exemplo usado
+
+```bash
+IP: 10.26.44.222/24
+Gateway: 10.26.44.1
+```
+
+---
+
+## Passo 1 — Acessar diretório de rede
+
+```bash
+cd /etc/network
+```
+
+---
+
+## Passo 2 — Criar backup do arquivo
+
+```bash
+cp interfaces interfaces.bkp
+```
+
+### Analogia
+
+É como fazer uma cópia de segurança antes de editar um documento importante.
+
+---
+
+## Passo 3 — Editar o arquivo de rede
+
+```bash
+nano interfaces
+```
+
+### Alterações no arquivo
+
+Procure por algo como:
+
+```bash
+iface enp0s3 inet dhcp
+```
+
+E altere para:
+
+```bash
+iface enp0s3 inet static
+    address 10.26.44.222
+    netmask 255.255.255.0
+    gateway 10.26.44.1
+```
+
+Agora comente a linha automática ipv6 usando `#`.
+
+---
+
+## Salvar alterações
+
+```bash
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+---
+
+# Configurar DNS
+
+## Instalar serviço DNS local
+
+```bash
+apt install systemd-resolved
+```
+
+## Verificar status
+
+```bash
+systemctl status systemd-resolved
+```
+
+Se travar:
+
+```bash
+Pressione Q ou Ctrl + C
+```
+
+---
+
+## Configurar DNS
+
+```bash
+cd /etc/systemd
+cp resolved.conf resolved.conf.bkp
+nano resolved.conf
+```
+
+Dentro do arquivo:
+
+```bash
+[Resolve]
+DNS=8.8.8.8 8.8.4.4
+```
+
+---
+
+## Salvar
+
+```bash
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+---
+
+## Reiniciar serviço DNS
+
+```bash
+systemctl restart systemd-resolved
+```
+
+---
+
+# Reiniciar Rede
+
+Você pode:
+
+```bash
+systemctl restart networking
+```
+
+ou:
+
+```bash
+reboot
+```
+
+---
+
+# Testes de Funcionamento
+
+## Verificar IP
+
+```bash
+ip a
+```
+
+Se aparecer:
+
+```bash
+10.26.44.222
+```
+
+Está correto.
+
+---
+
+## Testar DNS
+
+```bash
+ping google.com
+```
+
+Se responder → DNS funcionando.
+
+---
+
+## Teste na rede (Windows)
+
+No CMD:
+
+```bash
+ping 10.26.44.222
+```
+
+Se responder → comunicação funcionando.
+
+---
+
+# Testar Servidor Web
+
+Abra o navegador e digite:
+
+```bash
+http://10.26.44.222
+```
+
+Se aparecer uma página → servidor funcionando.
+
+---
+
+# Gerenciar Servidor Web (Apache)
+
+## Parar servidor
+
+```bash
+systemctl stop apache2
+```
+
+## Iniciar servidor
+
+```bash
+systemctl start apache2
+```
+
+---
+
+# Criar Página Web
+
+## Ir para pasta do site
+
+```bash
+cd /var/www/html
+```
+
+## Remover página padrão
+
+```bash
+rm index.html
+```
+
+## Criar nova página
+
+```bash
+nano index.html
+```
+
+---
+
+## Exemplo de código HTML
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hello World</title>
+</head>
+<body>
+<h1>Hello World</h1>
+<p>SEUNOME</p>
+</body>
+</html>
+```
+
+---
+
+## Salvar
+
+```bash
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+---
+
+# Resultado Final
+
+Agora, ao acessar:
+
+```bash
+http://10.26.44.222
+```
+
+Você verá sua página personalizada.
+
+---
+
+# Resumo
+
+Foi configurado:
+
+- Servidor Debian
+- IP fixo
+- DNS
+- Servidor Web (Apache)
+- Página HTML
+
+---
+
+# Conclusão
+
+Com esses passos, foi criado um servidor web completo.
+
+## Analogia final
+
+Você basicamente:
+
+- Montou um computador (servidor)
+- Deu um endereço fixo (IP)
+- Configurou a internet (DNS)
+- E abriu um site (Apache + HTML)
+
+---
+
+# WordPress + LAMP
+
+## O que é WordPress?
+
+O WordPress é uma plataforma usada para criar:
+
+- Sites
+- Blogs
+- Lojas virtuais (E-commerce)
+
+Aproximadamente 43% dos sites da internet usam WordPress.
+
+---
+
+## Analogia
+
+O WordPress é como um “construtor de sites pronto”, onde você monta tudo sem precisar programar do zero.
+
+---
+
+# O que é LAMP?
+
+LAMP é um conjunto de tecnologias usadas para rodar sites:
+
+- L → Linux (Sistema Operacional)
+- A → Apache (Servidor Web)
+- M → MariaDB / MySQL (Banco de Dados)
+- P → PHP (Linguagem do Servidor)
+
+---
+
+## Analogia
+
+É como montar uma casa:
+
+- Linux → terreno
+- Apache → estrutura
+- Banco de dados → armazenamento
+- PHP → funcionamento da casa
+
+---
+
+# Etapas para montar o WordPress
+
+## 1. Preparação inicial
+
+Antes de tudo, você deve:
+
+- Instalar o Debian (Servidor Web)
+- Definir um IP fixo
+
+Verificar se o Apache está ativo:
+
+```bash
+systemctl status apache2
+```
+
+---
+
+# 2. Instalar o Banco de Dados (MariaDB)
+
+## Instalação
+
+```bash
+apt install mariadb-server
+```
+
+## Verificar se está ativo
+
+```bash
+systemctl status mariadb
+```
+
+---
+
+## Segurança do banco
+
+```bash
+mariadb-secure-installation
+```
+
+Durante o processo:
+
+- Defina senha do root
+- Responda Y para as opções de segurança
+
+---
+
+# 3. Criar Banco de Dados do WordPress
+
+## Entrar no banco
+
+```bash
+mariadb
+```
+
+## Criar banco
+
+```sql
+CREATE DATABASE wordpress;
+```
+
+## Criar usuário
+
+```sql
+CREATE USER 'admin'@'localhost' IDENTIFIED BY '123@senac';
+```
+
+## Dar permissões
+
+```sql
+GRANT ALL PRIVILEGES ON wordpress.* TO 'admin'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+## Verificar
+
+```sql
+select User,Db,Host from mysql.db;
+```
+
+## Sair
+
+```bash
+quit
+```
+
+---
+
+# 4. Instalar PHP + phpMyAdmin
+
+```bash
+apt install php phpmyadmin
+```
+
+Durante a instalação:
+
+- Selecione apache2
+- Configure senha do banco
+
+---
+
+## Reiniciar Apache
+
+```bash
+systemctl restart apache2
+```
+
+## Verificar versão do PHP
+
+```bash
+php -v
+```
+
+---
+
+# Acessar phpMyAdmin
+
+No navegador:
+
+```bash
+http://IP_DO_SERVIDOR/phpmyadmin
+```
+
+Login:
+
+- Usuário: admin
+- Senha: a que você criou
+
+---
+
+# 5. Ajustar Memória do PHP
+
+## Valores recomendados
+
+- Padrão → 128M
+- Uso comum → 256M
+- E-commerce → 512M
+
+---
+
+## Acessar configuração
+
+```bash
+cd /etc/php/8.x/apache2/
+```
+
+(Substitua 8.x pela sua versão)
+
+---
+
+## Backup
+
+```bash
+cp php.ini php.ini.bkp
+```
+
+## Editar
+
+```bash
+nano php.ini
+```
+
+Procure:
+
+```bash
+memory_limit = 128M
+```
+
+Altere para:
+
+```bash
+memory_limit = 512M
+```
+
+---
+## Salvar
+
+```bash
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+---
+## Reiniciar Apache
+
+```bash
+systemctl restart apache2
+```
+
+---
+
+# 6. Instalar WordPress
+
+## Ir para diretório do site
+
+```bash
+cd /var/www/html
+```
+
+## Remover página padrão
+
+```bash
+rm index.html
+```
+
+## Baixar WordPress
+
+```bash
+cd ..
+wget https://wordpress.org/latest.tar.gz
+```
+
+## Extrair arquivos
+
+```bash
+tar -xzvf latest.tar.gz
+```
+
+## Copiar arquivos
+
+```bash
+rsync -avP wordpress/ /var/www/html/
+```
+
+## Permissões
+
+```bash
+chown -R www-data:www-data /var/www/html
+```
+
+---
+
+# 7. Finalizar pelo Navegador
+
+Acesse:
+
+```bash
+http://IP_DO_SERVIDOR
+```
+
+Configure:
+
+- Nome do banco → wordpress
+- Usuário → admin
+- Senha → definida anteriormente
+
+---
+
+# Apache Tomcat
+
+## O que é o Tomcat?
+
+O Apache Tomcat é um servidor que executa aplicações Java na web.
+
+Muito usado para:
+
+- Sistemas web em Java
+- APIs
+- Aplicações corporativas
+
+---
+
+# Instalar Java
+
+```bash
+apt install default-jdk
+```
+
+## Verificar
+
+```bash
+java -version
+javac -version
+```
+
+---
+
+# Instalar Apache Tomcat
+
+```bash
+apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs
+```
+
+## Verificar serviço
+
+```bash
+systemctl status tomcat11
+```
+
+---
+
+# Acessar no navegador
+
+```bash
+http://IP_DO_SERVIDOR:8080
+```
+
+Exemplo:
+
+```bash
+http://10.26.44.222:8080
+```
+
+---
+
+# Criar usuário administrador
+
+```bash
+cd /etc/tomcat11
+cp tomcat-users.xml tomcat-users.xml.bkp
+nano tomcat-users.xml
+```
+
+Adicionar:
+
+```xml
+<user username="admin" password="SUA_SENHA" roles="manager-gui,admin-gui"/>
+```
+
+---
+
+## Reiniciar serviço
+
+```bash
+systemctl restart tomcat11
+```
+
+---
+
+# Instalar MySQL
+
+## Instalar dependência
+
+```bash
+apt install gnupg
+```
+
+---
+
+## Baixar repositório oficial
+
+```bash
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.xx.deb
+```
+
+---
+
+## Instalar pacote
+
+```bash
+dpkg -i mysql-apt-config*.deb
+```
+
+---
+
+## Atualizar repositórios
+
+```bash
+apt update
+```
+
+---
+
+## Instalar MySQL
+
+```bash
+apt install mysql-server
+```
+
+---
+
+# Usando MySQL
+
+## Acessar
+
+```bash
+mysql -u root -p
+```
+
+---
+
+## Ver bancos
+
+```sql
+SHOW DATABASES;
+```
+
+## Criar banco
+
+```sql
+CREATE DATABASE agenda;
+```
+
+## Usar banco
+
+```sql
+USE agenda;
+```
+
+---
+
+# Criar tabela
+
+```sql
+CREATE TABLE contatos (
+  idcon INT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(30) NOT NULL,
+  fone VARCHAR(15) NOT NULL,
+  email VARCHAR(30)
+);
+```
+
+---
+
+# Deploy de Aplicação Java (.WAR)
+
+## Acessar painel
+
+```bash
+http://IP_DO_SERVIDOR:8080
+```
+
+Clique em:
+
+```bash
+Manager App
+```
+
+---
+
+# Fazer upload do WAR
+
+Na seção:
+
+```bash
+WAR file to deploy
+```
+
+Selecione o arquivo `.war` e clique em:
+
+```bash
+Deploy
+```
+
+---
+
+# Integração Tomcat + MySQL
+
+Tomcat → executa aplicação
+
+MySQL → armazena dados
+
+Eles trabalham juntos o tempo todo.
+
+---
+
+# Continuação Tomcat + MySQL
+
+## Criar usuário administrador
+
+```sql
+CREATE USER 'dba'@'%' IDENTIFIED BY '123@senac';
+```
+
+## Dar permissões
+
+```sql
+GRANT ALL PRIVILEGES ON *.* TO 'dba'@'%';
+FLUSH PRIVILEGES;
+```
+
+---
+
+# MySQL Workbench
+
+## Criar conexão
+
+Preencha:
+
+- Nome da conexão
+- Host → IP do servidor
+- Usuário → dba
+
+---
+
+# Exemplos de comandos
+
+```sql
+SHOW DATABASES;
+USE agenda;
+SELECT * FROM contatos;
+```
+
+---
+
+# Backup de Banco de Dados
+
+## Exportar
+
+Administration → Data Export
+
+Escolha:
+
+```bash
+Dump Structure and Data
+```
+
+Clique em:
+
+```bash
+Start Export
+```
+
+---
+
+# Restaurar Backup
+
+## Criar banco
+
+```sql
+CREATE DATABASE agenda;
+```
+
+Depois:
+
+Administration → Data Import/Restore
+
+Clique em:
+
+```bash
+Start Import
+```
+
+---
+
+# Segurança
+
+Em produção, prefira limitar IP:
+
+```sql
+'dba'@'192.168.0.%'
+```
+
+---
+
+# Conclusão Final
+
+Agora você possui:
+
+- Debian
+- Apache
+- PHP
+- MariaDB/MySQL
+- WordPress
+- Tomcat
+- Deploy Java (.WAR)
+- Backup e Restore
+
+---
+
+# Resumo Geral
+
+- Linux → sistema operacional
+- Apache → servidor web
+- PHP → processamento
+- MariaDB/MySQL → banco de dados
+- WordPress → CMS
+- Tomcat → aplicações Java
+- WAR → aplicação pronta
+
+Isso é a base da maioria dos servidores profissionais usados atualmente.
