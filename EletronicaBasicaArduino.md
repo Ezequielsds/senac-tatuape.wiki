@@ -465,3 +465,6 @@ void loop()
   digitalWrite(9, LOW);
 }
 ```
+## Conclusão
+O Arduino é uma excelente plataforma para iniciantes e profissionais da eletrônica.
+Com projetos simples como Pisca LED e Semáforo, já é possível aprender lógica de programação, controle de saídas digitais e conceitos básicos de sistemas embarcados.
