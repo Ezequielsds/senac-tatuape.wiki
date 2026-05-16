@@ -1790,11 +1790,11 @@ Se o Apache (web server) entrega páginas HTML, o Tomcat é como um motor inteli
 ---
 # Etapas Gerais
 
-### 1. Instalar Debian
-### 2.Configurar rede
-### 3.Instalar Java
-### 4.Instalar Tomcat
-### 5.Configurar acesso
+1. Instalar Debian
+2. Configurar rede
+3. Instalar Java
+4. Instalar Tomcat
+5. Configurar acesso
 
 ---
 ## Instalar Debian
@@ -1834,21 +1834,29 @@ root
 
 ---
 # Configurar Rede
--Configurar IP fixo e DNS
+Configurar IP fixo e DNS
 
 
 Depois de configurar:
 
 Testes
 
+```bash
 ping google.com
-Testa internet (DNS funcionando)
+```
+- Testa internet (DNS funcionando)
+
+```bash
 ip a
-Verifica o IP configurado
+```
+- Verifica o IP configurado
+---
 Teste também de outro computador:
 
+```bash
 ping IP_DO_SERVIDOR
-
+```
+---
 # Instalar Java
 
 ```bash
@@ -1879,6 +1887,7 @@ systemctl status tomcat11
 ---
 
 # Acessar no navegador
+Digite:
 
 ```bash
 http://IP_DO_SERVIDOR:8080
@@ -1889,10 +1898,13 @@ Exemplo:
 ```bash
 http://10.26.44.222:8080
 ```
-
+- Se aparecer a página,o Tomcat está funcionando.
 ---
 
 # Criar usuário administrador
+- Aqui tem o Acessar diretorio
+- Fazer Backup
+- Editar Arquivo
 
 ```bash
 cd /etc/tomcat11
@@ -1900,13 +1912,22 @@ cp tomcat-users.xml tomcat-users.xml.bkp
 nano tomcat-users.xml
 ```
 
-Adicionar:
+Adicionar usuário:
+Delete o <-- inicio e coloque ele da seguinte maneira:
 
 ```xml
+<--
 <user username="admin" password="SUA_SENHA" roles="manager-gui,admin-gui"/>
 ```
 
 ---
+### Salvar
+
+`Ctrl + O`
+
+`Enter`
+
+`Ctrl + X` 
 
 ## Reiniciar serviço
 
@@ -1915,34 +1936,70 @@ systemctl restart tomcat11
 ```
 
 ---
+Acessar painel adiministrativo
+## Acessar painel administrativo
 
-# Instalar MySQL
+1. Abra no navegador:
 
-## Instalar dependência
+```bash
+http://IP_DO_SERVIDOR:8080
+```
+
+2. Clique em:
+
+`Manager App`
+
+3. Faça login com:
+- Usuário: admin
+- Senha: Definida anteriormente
+---
+# Instalar MySQL (Oracle)
+O **MySQL** é um banco de dados usado para armazenar informações da aplicação.
+
+---
+
+> **Analogia** Se o Tomcat é o “motor” da aplicação, o banco de dados é o arquivo onde tudo é guardado (usuários, dados, registros, etc).
+
+---
+---
+## Instalar dependência (chaves)
 
 ```bash
 apt install gnupg
 ```
+- Serve para validar pacotes com segurança (assinatura digital).
 
 ---
+**Baixar repositório oficial MySQL**
+1. Acesse:
 
-## Baixar repositório oficial
+https://mysql.com/
 
+2. Vá em:
+
+`Downloads` → `MySQL Community Edition` → `MySQL APT Repository`
+
+3. Copie o link do downlosd
+---
+**Baixar no Debian**
+
+```bash
+wget LINK_COPIADO
+```
+---
+Exemplo:
 ```bash
 wget https://dev.mysql.com/get/mysql-apt-config_0.8.xx.deb
 ```
-
 ---
-
-## Instalar pacote
+**Instalar pacote**
 
 ```bash
 dpkg -i mysql-apt-config*.deb
 ```
-
+- Use TAB e ENTER para confimar as opições padrão
 ---
-
-## Atualizar repositórios
+**Atualizar repositórios**
 
 ```bash
 apt update
@@ -1950,31 +2007,40 @@ apt update
 
 ---
 
-## Instalar MySQL
+**Instalar MySQL**
 
 ```bash
 apt install mysql-server
 ```
-
+- Durante a instalação:
+Defina a senha do usuário root do banco
 ---
 
-# Usando MySQL
-
-## Acessar
+**Verificar instalação**
+```bash
+mysql -V
+```
+---
+**Usando MySQL (Exmplo Prático)**
+- Acessar o banco
 
 ```bash
 mysql -u root -p
 ```
+Digite a senha configurada.
 
 ---
+- Limpar tela
+`Ctrl + L`
 
-## Ver bancos
+---
+**Ver bancos existentes**
 
 ```sql
 SHOW DATABASES;
 ```
 
-## Criar banco
+**Criar banco de dados**
 
 ```sql
 CREATE DATABASE agenda;
