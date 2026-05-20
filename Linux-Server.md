@@ -1929,7 +1929,7 @@ Delete o <-- inicio e coloque ele da seguinte maneira:
 
 `Ctrl + X` 
 
-## Reiniciar serviço
+# Reiniciar serviço
 
 ```bash
 systemctl restart tomcat11
@@ -1937,7 +1937,7 @@ systemctl restart tomcat11
 
 ---
 Acessar painel adiministrativo
-## Acessar painel administrativo
+# Acessar painel administrativo
 
 1. Abra no navegador:
 
@@ -1962,7 +1962,7 @@ O **MySQL** é um banco de dados usado para armazenar informações da aplicaç�
 
 ---
 ---
-## Instalar dependência (chaves)
+# Instalar dependência (chaves)
 
 ```bash
 apt install gnupg
@@ -1970,7 +1970,7 @@ apt install gnupg
 - Serve para validar pacotes com segurança (assinatura digital).
 
 ---
-**Baixar repositório oficial MySQL**
+# Baixar repositório oficial MySQL
 1. Acesse:
 
 https://mysql.com/
@@ -1981,7 +1981,7 @@ https://mysql.com/
 
 3. Copie o link do downlosd
 ---
-**Baixar no Debian**
+# Baixar no Debian
 
 ```bash
 wget LINK_COPIADO
@@ -1992,14 +1992,14 @@ Exemplo:
 wget https://dev.mysql.com/get/mysql-apt-config_0.8.xx.deb
 ```
 ---
-**Instalar pacote**
+# Instalar pacote
 
 ```bash
 dpkg -i mysql-apt-config*.deb
 ```
 - Use TAB e ENTER para confimar as opições padrão
 ---
-**Atualizar repositórios**
+# Atualizar repositórios
 
 ```bash
 apt update
@@ -2007,7 +2007,7 @@ apt update
 
 ---
 
-**Instalar MySQL**
+# Instalar MySQL
 
 ```bash
 apt install mysql-server
@@ -2016,12 +2016,12 @@ apt install mysql-server
 Defina a senha do usuário root do banco
 ---
 
-**Verificar instalação**
+# Verificar instalação
 ```bash
 mysql -V
 ```
 ---
-**Usando MySQL (Exmplo Prático)**
+# Usando MySQL (Exmplo Prático)
 - Acessar o banco
 
 ```bash
@@ -2031,25 +2031,32 @@ Digite a senha configurada.
 
 ---
 - Limpar tela
+
 `Ctrl + L`
 
 ---
-**Ver bancos existentes**
+# Ver bancos existentes
 
 ```sql
 SHOW DATABASES;
 ```
 
-**Criar banco de dados**
+# Criar banco de dados
 
 ```sql
 CREATE DATABASE agenda;
 ```
-
+- De exemplo foi criado com o nome "agenda"
+---
 ## Usar banco
 
 ```sql
 USE agenda;
+```
+## Ver tabela
+
+```sql
+SHOW TABLES;
 ```
 
 ---
@@ -2064,10 +2071,32 @@ CREATE TABLE contatos (
   email VARCHAR(30)
 );
 ```
+## Descrever tabela
+
+```sql
+DESCRIBE contatos;
+```
+---
+Sair do MySQL
+
+`Ctrl + D`
+
+---
+# Deploy de Aplicação Java (.WAR)
+O que é um arquivo WAR?
+
+- É um pacote de aplicação Java
+- Contém tudo que o sistema precisa para rodar
+---
+> ### Analogia
+>
+> Um arquivo `.war` é como um arquivo compactado (`.zip`) com um sistema pronto dentro.
 
 ---
 
-# Deploy de Aplicação Java (.WAR)
+# Implantar aplicação no Tomcat
+
+Abra o navegador:
 
 ## Acessar painel
 
@@ -2080,6 +2109,7 @@ Clique em:
 ```bash
 Manager App
 ```
+Faça login com usúario admin
 
 ---
 
